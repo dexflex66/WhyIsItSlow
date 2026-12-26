@@ -1,0 +1,23 @@
+{
+  "0.179.0": {
+    "platform": "darwin-arm64",
+    "source": "local_standalone_install",
+    "binary_sha256": "dff4bebb18d09865a49a8175b4872cbeebeef752e60cdce0d061fa94ad5ab7bf",
+    "integrity": null,
+    "url": null
+  },
+  "0.180.0": {
+    "platform": "darwin-arm64",
+    "source": "npm_registry",
+    "binary_sha256": "80203a1d83c9e8ec14ae4089f33adc3cd0d9df1007498cb129f14b2fe811316c",
+    "integrity": "sha512-19IG8fNGmwNPqdkP9EusfDJKCP1iexr+WqpgUMSBD5fSstK25p4G+g4w43G1Mlu286PI+nFEDWyA1bjVSTxAJA==",
+    "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.180.0-darwin-arm64.tgz"
+  },
+  "0.181.0-alpha.23": {
+    "platform": "darwin-arm64",
+    "source": "npm_registry",
+    "binary_sha256": "1b041fd86d9c4c72230bb938db42f3033456bd1899f7541c9112bd91de87cd82",
+    "integrity": "sha512-ffxizn6Dfnb+2m3YoPa8ElkYQFshkt69Sg94fJxclR5umojIkcoUKFgEZnUHaf+vc9zYuknK5iOWjNyOlwcQCA==",
+    "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.181.0-alpha.23-darwin-arm64.tgz"
+  }
+}

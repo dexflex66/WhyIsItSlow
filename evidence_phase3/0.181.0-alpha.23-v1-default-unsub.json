@@ -1,0 +1,90 @@
+{
+  "version": "codex-cli 0.181.0-alpha.23",
+  "platform": "darwin",
+  "binary_sha256": "1b041fd86d9c4c72230bb938db42f3033456bd1899f7541c9112bd91de87cd82",
+  "scenario": "v1-default-unsub",
+  "multi_agent_v2": false,
+  "ephemeral": false,
+  "action": "unsubscribe",
+  "observer_client": false,
+  "expected_bug": true,
+  "repeat": false,
+  "unload_delay_config_s": 0,
+  "duration_s": 5,
+  "budget_s": 3,
+  "mock_model_calls": 3,
+  "mock_spawns": 1,
+  "trace": [
+    {
+      "time_s": 0.317,
+      "parent_loaded": false,
+      "child_loaded": 1,
+      "threads_loaded": 1,
+      "helpers_alive_ps": 1,
+      "probe_match": true,
+      "state": "waiting",
+      "remaining": 1,
+      "observed": 2,
+      "rss_kib": 11376
+    },
+    {
+      "time_s": 2.015,
+      "parent_loaded": false,
+      "child_loaded": 1,
+      "threads_loaded": 1,
+      "helpers_alive_ps": 1,
+      "probe_match": true,
+      "state": "waiting",
+      "remaining": 1,
+      "observed": 2,
+      "rss_kib": 11376
+    },
+    {
+      "time_s": 5.017,
+      "parent_loaded": false,
+      "child_loaded": 1,
+      "threads_loaded": 1,
+      "helpers_alive_ps": 1,
+      "probe_match": true,
+      "state": "over_budget",
+      "remaining": 1,
+      "observed": 2,
+      "rss_kib": 11376
+    }
+  ],
+  "original": {
+    "schema": 1,
+    "platform": "darwin",
+    "verdict": "none_observed",
+    "command_exit": 0,
+    "live_root_samples": 77,
+    "require_child": true,
+    "requested_interval_s": 0.05,
+    "grace_s": 2.0,
+    "actual_wait_s": 2.044,
+    "survivors": 0,
+    "descendants": [
+      {
+        "id": "P1",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P2",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P3",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      }
+    ],
+    "sum_survivor_rss_kib": 0
+  },
+  "original_exit": 0,
+  "helper_alive_after_shutdown": false
+}

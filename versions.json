@@ -1,0 +1,17 @@
+{
+  "0.117.0": {
+    "binary_sha256": "2bee4e33ec222241606e6c5ac3e89a0d3c860fb1684a66e9f134da227b0a2699",
+    "integrity": "sha512-kvOZtyLAgFEFSFRJXVzTnFYoZgZya9ttpxDYHR+diBgDBlcBp1B6pRiIGUmCOauxpHtTFUEyisvhKQquZbAtfg==",
+    "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.117.0-linux-x64.tgz"
+  },
+  "0.120.0": {
+    "binary_sha256": "e5ed092cc2b640f9e9be5c7778aade1c0dbf992e27a7503a8a06c16b404e1da3",
+    "integrity": "sha512-VcP9B/c/O+EFEgqoetCzvHrLfAdo8vrt09Gx1lJ8ikewctqAuJ/ozj/6wuvlz7XaaK64ib5cge01pOAeCyt2Sg==",
+    "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.120.0-linux-x64.tgz"
+  },
+  "0.180.0": {
+    "binary_sha256": "046cfe6da4cb02263537141873d63f8a7b457062aabc4a47d99a08c37ccec51b",
+    "integrity": "sha512-J4NDVus5omTCK+onN+a8KFUcXmP2ddc3FB/FPikrGQfIU5eJyMZ/5gu5bvp49+9pbbvx2YwO6VDMqmT+arcyQg==",
+    "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.180.0-linux-x64.tgz"
+  }
+}

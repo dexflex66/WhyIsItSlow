@@ -1,0 +1,72 @@
+{
+  "tool": "claude-code",
+  "version": "2.1.326 (Claude Code)",
+  "platform": "darwin",
+  "binary_sha256": "e214ad76dcc0e846b03be28ed1c2734aacd4e27acb527cb7f8a9e2bed644e837",
+  "mock_api_calls": 3,
+  "mock_api_paths": [
+    "/v1/messages"
+  ],
+  "oneshot": {
+    "mode": "oneshot_print",
+    "elapsed_s": 2.503,
+    "wrapper_exit": 0,
+    "probe_handshakes": 1,
+    "probes_alive_after_exit": 0,
+    "output_received": true,
+    "output_has_ok": true,
+    "stderr_nonempty": true,
+    "original": {
+      "schema": 1,
+      "platform": "darwin",
+      "verdict": "none_observed",
+      "command_exit": 0,
+      "live_root_samples": 5,
+      "require_child": true,
+      "requested_interval_s": 0.05,
+      "grace_s": 2.0,
+      "actual_wait_s": 2.026,
+      "survivors": 0,
+      "descendants": [
+        {
+          "id": "P1",
+          "first_parent": "command",
+          "alive": false,
+          "final_rss_kib": null
+        }
+      ],
+      "sum_survivor_rss_kib": 0
+    }
+  },
+  "stream_json": {
+    "mode": "stream_json_two_turns",
+    "exit_code": 0,
+    "turns_completed": 2,
+    "probe_handshakes": 1,
+    "probes_alive_after_exit": 0,
+    "observations": [
+      {
+        "turn": 1,
+        "probe_handshakes": 1,
+        "probes_alive_ps": 1,
+        "checkpoint": {
+          "state": "waiting",
+          "remaining": 1,
+          "observed": 1,
+          "rss_kib": 11376
+        }
+      },
+      {
+        "turn": 2,
+        "probe_handshakes": 1,
+        "probes_alive_ps": 1,
+        "checkpoint": {
+          "state": "waiting",
+          "remaining": 1,
+          "observed": 1,
+          "rss_kib": 11376
+        }
+      }
+    ]
+  }
+}

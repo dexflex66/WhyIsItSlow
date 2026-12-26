@@ -1,0 +1,138 @@
+{
+  "version": "codex-cli 0.180.0",
+  "binary_sha256": "046cfe6da4cb02263537141873d63f8a7b457062aabc4a47d99a08c37ccec51b",
+  "action": "disconnect",
+  "unload_delay_config_s": 0,
+  "budget_s": 5,
+  "trace": [
+    {
+      "time_s": 0.309,
+      "thread_loaded": false,
+      "probe_alive_ps": false,
+      "probe_match": true,
+      "state": "released",
+      "remaining": 0,
+      "observed": 1,
+      "rss_kib": 0
+    },
+    {
+      "time_s": 2.009,
+      "thread_loaded": false,
+      "probe_alive_ps": false,
+      "probe_match": true,
+      "state": "released",
+      "remaining": 0,
+      "observed": 1,
+      "rss_kib": 0
+    },
+    {
+      "time_s": 5.005,
+      "thread_loaded": false,
+      "probe_alive_ps": false,
+      "probe_match": true,
+      "state": "released",
+      "remaining": 0,
+      "observed": 1,
+      "rss_kib": 0
+    },
+    {
+      "time_s": 10.016,
+      "thread_loaded": false,
+      "probe_alive_ps": false,
+      "probe_match": true,
+      "state": "released",
+      "remaining": 0,
+      "observed": 1,
+      "rss_kib": 0
+    }
+  ],
+  "original": {
+    "schema": 1,
+    "platform": "linux",
+    "verdict": "none_observed",
+    "command_exit": 0,
+    "live_root_samples": 222,
+    "require_child": true,
+    "requested_interval_s": 0.05,
+    "grace_s": 2.0,
+    "actual_wait_s": 2.0,
+    "survivors": 0,
+    "descendants": [
+      {
+        "id": "P1",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P2",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P3",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P4",
+        "first_parent": "P2",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P5",
+        "first_parent": "P4",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P6",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P7",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P8",
+        "first_parent": "P7",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P9",
+        "first_parent": "P6",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P10",
+        "first_parent": "P9",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P11",
+        "first_parent": "P10",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P12",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      }
+    ],
+    "sum_survivor_rss_kib": 0
+  },
+  "original_exit": 0,
+  "helper_alive_after_shutdown": false
+}

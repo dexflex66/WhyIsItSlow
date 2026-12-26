@@ -1,0 +1,3 @@
+# Secondary Observation: Orphaned `plugins.git` Clone Processes
+
+Prior to setting `plugins = false` in the isolated `CODEX_HOME` configuration on macOS (`darwin-arm64`), `codex-cli 0.180.0` (`codex app-server`) spawned background `git ls-remote` / `git clone https://github.com/openai/plugins.git` subprocesses into `.tmp/plugins-clone-*` that survived graceful `SIGINT` termination as reparented `PPID=1` orphans (`survivors_observed`, `4` observed descendants, `34,080 KiB` / `33.28 MiB` summed RSS), consistent with upstream issues `#47735` and `#16004`; setting `plugins = false` suppressed this background clone so the subagent auto-subscription measurements remained isolated (`2` observed MCP probes per single-session run).

@@ -1,0 +1,204 @@
+{
+  "version": "codex-cli 0.179.0",
+  "platform": "darwin",
+  "binary_sha256": "dff4bebb18d09865a49a8175b4872cbeebeef752e60cdce0d061fa94ad5ab7bf",
+  "scenario": "v1-default-unsub",
+  "multi_agent_v2": false,
+  "ephemeral": false,
+  "action": "unsubscribe",
+  "observer_client": false,
+  "expected_bug": true,
+  "repeat": true,
+  "unload_delay_config_s": 0,
+  "duration_s": 5,
+  "budget_s": 3,
+  "mock_model_calls": 9,
+  "mock_spawns": 3,
+  "trace": [
+    {
+      "cycle": 1,
+      "elapsed_s": 5.737,
+      "wait_s": 5.003,
+      "parents_loaded": 0,
+      "children_loaded": 1,
+      "threads_loaded": 1,
+      "helpers_alive_ps": 1,
+      "probe_match": true,
+      "state": "over_budget",
+      "remaining": 1,
+      "observed": 2,
+      "rss_kib": 12528
+    },
+    {
+      "cycle": 2,
+      "elapsed_s": 11.408,
+      "wait_s": 5.011,
+      "parents_loaded": 0,
+      "children_loaded": 2,
+      "threads_loaded": 2,
+      "helpers_alive_ps": 2,
+      "probe_match": true,
+      "state": "over_budget",
+      "remaining": 2,
+      "observed": 3,
+      "rss_kib": 24368
+    },
+    {
+      "cycle": 3,
+      "elapsed_s": 17.074,
+      "wait_s": 5.004,
+      "parents_loaded": 0,
+      "children_loaded": 3,
+      "threads_loaded": 3,
+      "helpers_alive_ps": 3,
+      "probe_match": true,
+      "state": "over_budget",
+      "remaining": 3,
+      "observed": 4,
+      "rss_kib": 35936
+    }
+  ],
+  "original": {
+    "schema": 1,
+    "platform": "darwin",
+    "verdict": "none_observed",
+    "command_exit": 0,
+    "live_root_samples": 227,
+    "require_child": true,
+    "requested_interval_s": 0.05,
+    "grace_s": 2.0,
+    "actual_wait_s": 2.029,
+    "survivors": 0,
+    "descendants": [
+      {
+        "id": "P1",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P2",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P3",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P4",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P5",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P6",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P7",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P8",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P9",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P10",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P11",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P12",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P13",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P14",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P15",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P16",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P17",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P18",
+        "first_parent": "P13",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P19",
+        "first_parent": "P18",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P20",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      },
+      {
+        "id": "P21",
+        "first_parent": "command",
+        "alive": false,
+        "final_rss_kib": null
+      }
+    ],
+    "sum_survivor_rss_kib": 0
+  },
+  "original_exit": 0,
+  "helper_alive_after_shutdown": false
+}
