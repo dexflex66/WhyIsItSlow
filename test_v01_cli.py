@@ -389,8 +389,12 @@ class LiveMacOSIntegrationTests(unittest.TestCase):
                 self.assertEqual(recv()["result"], {})
 
                 send({"jsonrpc": "2.0", "id": 3, "method": "tools/list"})
-                tool_names = {t["name"] for t in recv()["result"]["tools"]}
-                self.assertEqual(tool_names, {"scan_leaks", "check_command"})
+                tools = recv()["result"]["tools"]
+                self.assertEqual([t["name"] for t in tools], ["scan_leaks"])
+                scan_ann = tools[0]["annotations"]
+                self.assertIs(scan_ann["readOnlyHint"], True)
+                self.assertIs(scan_ann["destructiveHint"], False)
+                self.assertIs(scan_ann["openWorldHint"], False)
 
                 send({
                     "jsonrpc": "2.0",
@@ -423,11 +427,130 @@ class LiveMacOSIntegrationTests(unittest.TestCase):
                         },
                     },
                 })
-                chk_resp = recv()
-                self.assertFalse(chk_resp["result"]["isError"])
-                self.assertEqual(chk_resp["result"]["structuredContent"]["verdict"], "none_observed")
+                denied_resp = recv()
+                self.assertIn("error", denied_resp)
+                self.assertEqual(denied_resp["error"]["code"], -32602)
+                self.assertIn("disabled by default", denied_resp["error"]["message"])
 
                 assert proc.stdin is not None
+                proc.stdin.close()
+                rc = proc.wait(timeout=5)
+                stderr_text = proc.stderr.read() if proc.stderr else ""
+                self.assertEqual(rc, 0, stderr_text)
+                self.assertEqual(stderr_text, "")
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
+                for stream in (proc.stdin, proc.stdout, proc.stderr):
+                    if stream is not None and not stream.closed:
+                        stream.close()
+
+    def test_live_mcp_opt_in_check_command_and_allowlist(self):
+        with subprocess.Popen(
+            [
+                sys.executable,
+                "-W",
+                "error::ResourceWarning",
+                str(HERE / "why.py"),
+                "mcp",
+                "--allow-check-command",
+                "--allow-command",
+                sys.executable,
+            ],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        ) as proc:
+            try:
+                def send(obj):
+                    assert proc.stdin is not None
+                    proc.stdin.write(json.dumps(obj) + "\n")
+                    proc.stdin.flush()
+
+                def recv():
+                    assert proc.stdout is not None
+                    line = proc.stdout.readline()
+                    self.assertTrue(line, "Unexpected EOF from why mcp")
+                    return json.loads(line)
+
+                send({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+                by_name = {t["name"]: t for t in recv()["result"]["tools"]}
+                self.assertEqual(set(by_name), {"scan_leaks", "check_command"})
+                chk_ann = by_name["check_command"]["annotations"]
+                self.assertIs(chk_ann["readOnlyHint"], False)
+                self.assertIs(chk_ann["destructiveHint"], True)
+                self.assertIs(chk_ann["openWorldHint"], True)
+
+                send({
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "check_command",
+                        "arguments": {
+                            "command": [sys.executable, "-c", "pass"],
+                            "grace_s": 0.05,
+                            "interval_s": 0.02,
+                            "timeout_s": 5,
+                        },
+                    },
+                })
+                ok_resp = recv()
+                self.assertFalse(ok_resp["result"]["isError"])
+                self.assertEqual(ok_resp["result"]["structuredContent"]["verdict"], "none_observed")
+
+                send({
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "check_command",
+                        "arguments": {"command": ["/usr/bin/true"]},
+                    },
+                })
+                blocked_resp = recv()
+                self.assertTrue(blocked_resp["result"]["isError"])
+                self.assertIn("allowlist", blocked_resp["result"]["content"][0]["text"])
+
+                assert proc.stdin is not None
+                proc.stdin.close()
+                rc = proc.wait(timeout=5)
+                stderr_text = proc.stderr.read() if proc.stderr else ""
+                self.assertEqual(rc, 0, stderr_text)
+                self.assertEqual(stderr_text, "")
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
+                for stream in (proc.stdin, proc.stdout, proc.stderr):
+                    if stream is not None and not stream.closed:
+                        stream.close()
+
+    def test_mcp_disable_flag_overrides_env(self):
+        env = dict(os.environ, WHYISITSLOW_MCP_ALLOW_CHECK_COMMAND="1")
+        with subprocess.Popen(
+            [
+                sys.executable,
+                "-W",
+                "error::ResourceWarning",
+                str(HERE / "why.py"),
+                "mcp",
+                "--disable-check-command",
+            ],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            env=env,
+        ) as proc:
+            try:
+                assert proc.stdin is not None and proc.stdout is not None
+                proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n")
+                proc.stdin.flush()
+                tools = json.loads(proc.stdout.readline())["result"]["tools"]
+                self.assertEqual([t["name"] for t in tools], ["scan_leaks"])
                 proc.stdin.close()
                 rc = proc.wait(timeout=5)
                 stderr_text = proc.stderr.read() if proc.stderr else ""

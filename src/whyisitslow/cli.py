@@ -205,11 +205,43 @@ def run_mcp(argv: list[str]) -> int:
     """Run the zero-dependency stdio MCP server (`why mcp`)."""
     p = argparse.ArgumentParser(
         prog="why mcp",
-        description="Run the zero-dependency JSON-RPC 2.0 stdio MCP server.",
+        description=(
+            "Run the zero-dependency JSON-RPC 2.0 stdio MCP server "
+            "(read-only scan_leaks only by default)."
+        ),
         allow_abbrev=False,
     )
-    p.parse_args(argv)
-    return serve()
+    p.add_argument(
+        "--allow-check-command",
+        action="store_true",
+        help=(
+            "Expose the opt-in check_command tool (also controlled by "
+            "WHYISITSLOW_MCP_ALLOW_CHECK_COMMAND=1)"
+        ),
+    )
+    p.add_argument(
+        "--disable-check-command",
+        action="store_true",
+        help="Force-disable check_command even if WHYISITSLOW_MCP_ALLOW_CHECK_COMMAND is set",
+    )
+    p.add_argument(
+        "--allow-command",
+        action="append",
+        default=[],
+        metavar="EXECUTABLE",
+        help=(
+            "Restrict check_command to allowlisted executable(s); repeatable "
+            "(also reads comma-separated WHYISITSLOW_MCP_COMMAND_ALLOWLIST)"
+        ),
+    )
+    a = p.parse_args(argv)
+    if a.allow_check_command and a.disable_check_command:
+        p.error("Cannot combine --allow-check-command and --disable-check-command")
+    return serve(
+        allow_check_command=True if a.allow_check_command else None,
+        disable_check_command=a.disable_check_command,
+        allow_commands=a.allow_command,
+    )
 
 
 _TOP_HELP = """usage: why [-h] [--version] {scan,check,mcp} ...
@@ -220,7 +252,7 @@ Zero-dependency live process-tree and AI-agent leak diagnostics (macOS/Linux).
 subcommands:
   scan     Read-only ambient scan for orphaned/duplicate helpers and zombies
   check    Run a command under descendant tracking and report survivors on exit
-  mcp      Run the stdio JSON-RPC 2.0 MCP server (scan_leaks, check_command)
+  mcp      Run the stdio JSON-RPC 2.0 MCP server (read-only scan_leaks by default; opt-in check_command)
 
 options:
   -h, --help   Show this help message and exit

@@ -6,16 +6,22 @@ No `psutil`, no `sudo`, no third-party runtime dependencies — Python 3.10+ sta
 
 ## Quickstart
 
-Run an instant read-only ambient leak scan:
+Run a pinned, read-only ambient leak scan via PyPI:
 
 ```sh
-uvx whyisitslow scan --markdown --redact-pids
+uvx whyisitslow==0.1.1 scan --markdown --redact-pids
+```
+
+Or run from a pinned Git tag (you can substitute a full 40-character commit SHA for `@v0.1.1`):
+
+```sh
+uvx --from git+https://github.com/dexflex66/WhyIsItSlow@v0.1.1 whyisitslow scan
 ```
 
 Install globally with `pipx` (exposes both `why` and `whyisitslow`):
 
 ```sh
-pipx install whyisitslow
+pipx install whyisitslow==0.1.1
 ```
 
 Run a strict JSON ambient scan for CI or scripts:
@@ -32,18 +38,24 @@ why check --strict --grace 2 -- <command> [args...]
 
 ### MCP Server (`why mcp`)
 
-Expose read-only `scan_leaks` and bounded `check_command` tools over stdio JSON-RPC 2.0:
+Expose the strictly read-only `scan_leaks` tool (`readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`) over stdio JSON-RPC 2.0:
 
 ```json
 {
   "mcpServers": {
     "whyisitslow": {
-      "command": "why",
-      "args": ["mcp"]
+      "command": "uvx",
+      "args": ["whyisitslow==0.1.1", "mcp"]
     }
   }
 }
 ```
+
+**Security model:** `why mcp` is **read-only by default** — it exposes only `scan_leaks` and rejects calls to `check_command`. Because `check_command` executes an arbitrary argv array (`shell=False`, bounded `timeout_s <= 30`, process-group cleanup), it is annotated `readOnlyHint: false`, `destructiveHint: true`, `openWorldHint: true` and stays disabled unless explicitly opted in:
+
+- Enable with `--allow-check-command` (or env `WHYISITSLOW_MCP_ALLOW_CHECK_COMMAND=1`).
+- Force-disable even if the env var is set with `--disable-check-command`.
+- Restrict allowed executables with repeatable `--allow-command <executable>` (or comma-separated env `WHYISITSLOW_MCP_COMMAND_ALLOWLIST`).
 
 ### Exit Codes
 

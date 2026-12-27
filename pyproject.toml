@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "whyisitslow"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency live process-tree and AI-agent leak diagnostics for macOS and Linux."
 readme = "README.md"
 license = {text = "MIT"}

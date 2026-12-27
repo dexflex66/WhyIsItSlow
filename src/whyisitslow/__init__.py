@@ -1,6 +1,6 @@
 """WhyIsItSlow: zero-dependency process and AI-agent leak diagnostics."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .engine import Checkpoint, History, exit_status, markdown, watch
 from .process import (
