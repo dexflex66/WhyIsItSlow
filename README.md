@@ -57,6 +57,10 @@ Expose the strictly read-only `scan_leaks` tool (`readOnlyHint: true`, `destruct
 - Force-disable even if the env var is set with `--disable-check-command`.
 - Restrict allowed executables with repeatable `--allow-command <executable>` (or comma-separated env `WHYISITSLOW_MCP_COMMAND_ALLOWLIST`).
 
+[![dexflex66/WhyIsItSlow MCP server](https://glama.ai/mcp/servers/dexflex66/WhyIsItSlow/badges/score.svg)](https://glama.ai/mcp/servers/dexflex66/WhyIsItSlow)
+
+Listed on the [Glama MCP Directory](https://glama.ai/mcp/servers/dexflex66/WhyIsItSlow), where you can browse tool schemas, check its quality score, and test it with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ### Exit Codes
 
 - `0` — clean (or advisory mode without `--strict`)
