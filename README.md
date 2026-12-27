@@ -6,15 +6,27 @@ No `psutil`, no `sudo`, no third-party runtime dependencies — Python 3.10+ sta
 
 ## Quickstart
 
+Run an instant read-only ambient leak scan:
+
 ```sh
-# Run an instant read-only ambient leak scan
 uvx whyisitslow scan --markdown --redact-pids
+```
 
-# Or install globally with pipx (exposes both `why` and `whyisitslow`)
+Install globally with `pipx` (exposes both `why` and `whyisitslow`):
+
+```sh
 pipx install whyisitslow
-why scan --json --strict --fail-on high
+```
 
-# Check whether a command leaves surviving helper processes on exit
+Run a strict JSON ambient scan for CI or scripts:
+
+```sh
+why scan --json --strict --fail-on high
+```
+
+Check whether a command leaves surviving helper processes on exit:
+
+```sh
 why check --strict --grace 2 -- <command> [args...]
 ```
 
